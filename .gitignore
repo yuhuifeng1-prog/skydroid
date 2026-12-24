@@ -1,0 +1,16 @@
+# Compiled binaries & release APKs (published via GitHub Releases)
+*.apk
+*.apk.idsig
+*.aab
+dist/*.apk
+
+# Local credentials, keystores & IDE caches
+*.keystore
+*.jks
+auth.json
+*auth*.json
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

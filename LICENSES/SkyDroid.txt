@@ -1,0 +1,19 @@
+SkyDroid 0.1.0-alpha12 is a modified Android client based on qybaihe/skyphone v0.3.1.
+FunASR streaming Paraformer, Alibaba DAMO Academy, see FunASR-MODEL_LICENSE.txt.
+https://modelscope.cn/models/iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8404-online
+INT8 ONNX conversion by csukuangfj (Apache-2.0 per conversion model card).
+https://huggingface.co/csukuangfj/sherpa-onnx-streaming-paraformer-bilingual-zh-en
+sherpa-onnx 2.0.4, k2-fsa contributors, Apache-2.0. https://github.com/k2-fsa/sherpa-onnx
+ONNX Runtime, Microsoft, MIT. See ORT-LICENSE.txt and ORT-ThirdPartyNotices.txt.
+Shizuku API and provider 13.1.5, MIT, see Shizuku-API.txt.
+Skyphone contributors, MIT. See LICENSE.
+libadb-android 3.1.1 (Muntashir Al-Islam), Apache 2.0 option.
+Conscrypt Android 2.5.3 and AndroidX, Apache 2.0.
+See Apache-2.0.txt and Android-WebRTC.txt in this directory.
+Additional dependencies include Bouncy Castle and spake2-android (see accompanying notices).
+spake2-android v2.2.1, Copyright 2021 Muntashir Al-Islam, LGPL-3.0.
+Source and build files: https://github.com/MuntashirAkon/spake2-java/tree/2.2.1
+See LGPL-3.0.txt and GPL-3.0.txt. You may replace this library, rebuild the
+application with the provided Gradle sources and sign with your own key.
+Modifications to Skyphone include new local ADB input, UI, and lifecycle changes.
+Source for original Android project: https://github.com/qybaihe/skyphone/tree/v0.3.1/android

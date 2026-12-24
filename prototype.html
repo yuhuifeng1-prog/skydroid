@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyDroid · 手机语音控制原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#19232c);background:var(--background,#fff);font:14px/1.55 var(--font-sans,"Microsoft YaHei UI",system-ui,sans-serif)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}button:focus-visible{outline:3px solid #3b99f3;outline-offset:2px}button:disabled{opacity:.42;cursor:default}button:hover:enabled{filter:brightness(.94)}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+main{display:grid;grid-template-columns:minmax(270px,1fr) minmax(235px,1fr);gap:clamp(16px,4vw,46px);align-items:center}
+.stage{display:grid;place-items:center;background:var(--muted,#eef2f4);padding:20px 16px;border-radius:var(--radius,16px)}
+.phone{background:#f7f9fb;color:#172c36;width:256px;height:514px;position:relative;border:6px solid #19252c;border-radius:35px;overflow:hidden;box-shadow:0 9px 18px #071d321c,0 2px 5px #001b3020;font-size:12px;line-height:1.5;letter-spacing:.1px}
+.phone:before,.phone:after{content:'';position:absolute;left:50%;transform:translateX(-50%);z-index:4;background:#17232d}.phone:before{width:9px;height:9px;border-radius:50%;top:9px}.phone:after{height:3px;bottom:6px;border-radius:4px;width:76px}
+.status,.line,.brand,.row,.actions,.meta,.label{display:flex;align-items:center}.status,.line,.meta{justify-content:space-between}.status{padding:7px 17px 4px;font:bold 10px Arial}.status svg{width:14px;height:14px;margin-left:4px}.screen{padding:10px 15px 0}.brand{font:700 17px Arial;gap:6px;letter-spacing:-.4px}.brand svg{width:24px;height:24px;color:#007e71;stroke-width:2.35}.tag{font-size:10px;color:#087064;background:#daf3e8;padding:3px 8px;border-radius:20px}
+.hero{display:grid;place-items:center;text-align:center;margin:15px 0 14px}.hero strong{font-size:19px;letter-spacing:-.5px;margin:2px 0}.phone small,.sub{color:#667b86;font-size:11px}.box{background:white;box-shadow:0 1px 3px #18364d0d;border:1px solid #e5eaed;border-radius:17px;padding:2px 12px}.row{height:43px;gap:9px;font-weight:550}.row+.row{border-top:1px solid #edf0f2}.row span:last-child,.row button{margin-left:auto;font-weight:400;font-size:11px;color:#5c727e}.row svg{width:16px;color:#366272}.foot{position:absolute;bottom:22px;left:15px;right:15px;text-align:center}.cta,.stop,.soft{font-size:13px;background:#007f70;color:white;font-weight:600;width:100%;padding:12px 4px;border-radius:14px}.stop{background:#fae5e2;color:#a1312a}.soft{background:#e7efef;color:#345764}.actions{gap:7px}.foot small{display:block;margin-top:7px;font-size:10px}.sheet{position:absolute;inset:0;background:#0c243862;display:flex;align-items:end;z-index:3;padding:8px 6px 12px}.sheet>div{background:#fff;padding:18px 15px 12px;border-radius:23px}.sheet h3{margin:9px 0 5px;font-size:16px}.sheet p{font-size:12px;color:#556974;margin:7px 0 15px}.sheet .soft{margin-top:7px}.head{font-size:21px;margin:23px 0 5px}.step{margin-top:19px;display:grid;grid-template-columns:24px 1fr;gap:8px}.step b:first-child{display:grid;place-items:center;background:#d7eee8;border-radius:50%;width:23px;height:23px;color:#007c6c}.step p{margin:5px 0;font-size:11px;color:#617580}
+aside{padding:6px 0;max-width:420px}.meta{font-size:11px;letter-spacing:1px;color:var(--muted-foreground,#62727b)}.reset{display:flex;align-items:center;gap:4px;letter-spacing:0}.reset svg{width:14px}
+h1{font-size:clamp(20px,3.4vw,25px);letter-spacing:-.7px;margin:10px 0 5px;line-height:1.35}aside p{font-size:13px;color:var(--muted-foreground,#586c76);margin:6px 0 14px}
+
+.phone{background:linear-gradient(168deg,#e4f5f0 1%,#f6f9fa 48%,#f4f7f8)}
+.pulse{height:100px;width:100px;border-radius:50%;background:linear-gradient(150deg,#4de0bb,#037d76 72%);display:flex;justify-content:center;align-items:center;gap:3px;color:white;box-shadow:0 0 0 8px #a9dfce45,0 0 0 16px #bdeae129,0 10px 22px #17896c25;margin:14px auto 19px}
+.pulse i{width:4px;border-radius:8px;background:currentColor}.wave i{animation:hear .94s infinite alternate ease-in-out}
+@keyframes hear{to{transform:scaleY(.26)}}@media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+.pulse.gray{background:linear-gradient(145deg,#83a7af,#426674)}.pulse svg{width:35px;height:35px}
+.flow{border-top:1px solid var(--border,#dce4e6);padding-top:8px}
+.track{display:flex;align-items:center;gap:10px;margin:13px 0}
+.track .ico{width:32px;height:32px;display:grid;place-items:center;background:var(--muted,#eff3f3);color:var(--muted-foreground,#5d7078);border-radius:50%}
+.track b{font-size:13px;font-weight:550}.track small{display:block;color:var(--muted-foreground,#697a80);font-size:11px}.track span:last-child{margin-left:auto;font-size:12px;color:var(--muted-foreground,#62727b)}
+.track.active .ico,.track.active span:last-child{color:#088676}.track.active .ico{background:#d9f6ee}
+.row{height:40px}.notice{padding:10px 9px!important}.notice button{padding:4px 0!important}.foot .notice{margin-top:0}
+.phone .foot{bottom:23px}.screen .head{margin-top:19px}
+#next{margin:14px 0 0;background:var(--primary,#20353d);color:var(--primary-foreground,#fff);padding:11px 12px;border-radius:var(--radius,12px);font-size:13px;width:100%;font-weight:600}.more{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 15px}.more button{font-size:12px;display:flex;align-items:center;gap:5px}.more svg{width:15px}.note{font-size:11px;margin-bottom:0}
+.calc{padding:13px 15px}.result{text-align:right;font:400 39px/1.2 Arial;margin:14px 2px 8px;height:50px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.key{background:white;border-radius:50%;height:45px;text-align:center;font:20px/45px Arial}.key.op{background:#d7efe9}.key.hot{background:#008674;color:white}.notice{margin-top:14px;padding:11px 9px;border-radius:15px;background:#203944;color:#fff;font-size:11px}.notice .actions{margin-top:9px;justify-content:space-around}.notice button{font-weight:600;color:#83edd0;font-size:11px;padding:4px}.notice button:last-child{color:#ffc1b7}.notice .brand{font-size:12px}.notice .brand svg{width:15px;height:15px;color:#86ebd3}
+@media(max-width:550px){main{grid-template-columns:1fr;gap:8px}.stage{padding:16px 0}aside{max-width:none}}
+@media(min-width:950px){main{grid-template-columns:1fr 1fr;gap:5vw}.stage{justify-items:end;padding:42px 5vw}}
+</style>
+<main>
+<div class="stage"><div class="phone" id="phone"></div></div>
+<aside>
+<div class="meta">SKYDROID　/　交互原型<button class="reset" data-a="reset" id="reset">重新体验</button></div>
+<section aria-live="polite"><h1 id="title"></h1><p id="desc"></p></section>
+<div class="flow" id="flow"></div>
+<button id="next"></button>
+<div class="more" id="more"></div>
+<p class="note">离线演示 · 不录音、不采屏、不连接账号。</p>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const paths={
+logo:'M3 14L21 4l-6 17-4-7-8 0z M11 14L21 4',
+screen:'M6 2h12v20H6zM10 19h4',
+mic:'M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 10v2a7 7 0 0014 0v-2M12 19v3',
+mouse:'M5 9a7 7 0 0114 0v6a7 7 0 01-14 0zM12 6v4',
+wifi:'M2 8q10-9 20 0M5 12q7-6 14 0M8.5 16q3.5-3 7 0M12 20h.1',
+battery:'M2 7h18v10H2zM22 10v4M5 10h11v4H5z',
+reset:'M3 3v6h6M3.5 9a9 9 0 119 12 9 9 0 01-8-5',
+cloud:'M6 18h12a4 4 0 000-8A6 6 0 006 9a4.5 4.5 0 000 9z',
+disconnect:'M3 3l18 18M5 9l-2 2a6 6 0 008 9l3-3M9 6l2-2a6 6 0 019 8l-2 2',
+pause:'M8 5v14M16 5v14',
+stop:'M5 5h14v14H5z'
+}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+const brand='<div class="brand">'+icon('logo')+'SkyDroid</div>'
+
+let state='home',muted=false,idx=0,timer
+const cfg={
+home:['一部手机，直接开口操作','本机已配对。点「开始语音控制」，授权本次屏幕共享后，就能对手机说话。','开始语音控制','ask'],
+pair:['只需在本机配对','配对期间不采集画面或声音。通知无法输入时，可将设置和 SkyDroid 分屏打开。','模拟完成配对与自检','reset'],
+ask:['确认本次共享范围','会话期间，手机画面和麦克风音频会发往云端 Skydive。请先隐藏敏感通知。','模拟同意本次共享','live'],
+live:['现在可以说话了','试试说“打开计算器，算一下 128 乘 36”。指令会转换成手机上的鼠标点击和键盘输入。','模拟说出这条指令','run'],
+run:['正在用键鼠操作本机','演示打开计算器后逐键输入。可以通过底部模拟通知随时暂停。','暂停控制','pause'],
+done:['结果显示在本机','128 × 36 = 4,608。任务完成后仍在会话中，点「结束」可关闭共享、收音和键鼠。','结束会话','end'],
+pause:['操作和上传均已暂停','旧动作已经清空。恢复后重新说出指令，之前的任务不会自动继续。','恢复会话','live'],
+end:['本次会话已结束','采集已释放，执行器已停止。下次开始时重新确认屏幕共享，配对有效时无需重配。','回到首页','reset'],
+lost:['网络连接中断','共享和键鼠操作已停止。重新连接后需要再次授权，不会继续上次的操作。','模拟恢复网络','reset'],
+blocked:['Skydive 暂不可用','无法建立授权会话，未启动音视频和键鼠。请检查账号权限与服务可用性。','模拟服务恢复','reset']
+}
+const btn=(a,t,c='cta')=>'<button class="'+c+'" data-a="'+a+'">'+t+'</button>'
+const row=(i,k,v)=>'<div class="row">'+icon(i)+k+'<span>'+v+'</span></div>'
+const calcKeys=['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','=']
+const input=['','1','12','128','128×','128×3','128×36','4,608']
+
+function render(){
+ const s=state,active=['live','run','done'].includes(s),open=active||s==='pause',audio=active&&!muted
+ let [title,desc,action,code]=cfg[s]
+ if(muted&&active){
+ title='话筒已静音，屏幕仍在共享'
+ desc='静音只关闭话筒，已下发的操作可能继续。要同时暂停上传与键鼠操作，请点「暂停」。'
+ action='取消静音';code='mute'
+ }
+ $('title').textContent=title;$('desc').textContent=desc;$('next').textContent=action;$('next').dataset.a=code
+ let top='<div class="status">09:41<span>'+icon('wifi')+icon('battery')+'</span></div>'
+ let tag=active?'会话中':s==='pause'?'暂停中':s==='pair'?'首次设置':s==='blocked'||s==='lost'?'未连接':'本机模式'
+ let ui='<div class="line">'+brand+'<span class="tag">'+tag+'</span></div>',foot='',overlay=''
+ const notice='<div class="notice"><div class="line">'+brand+'<span>'+(active?audio?'共享中 · 收音中':'共享中 · 已静音':'已暂停')+'</span></div><div class="actions">'+btn(active?'pause':'live',active?'暂停':'恢复','')+(active?btn('mute',muted?'取消静音':'静音',''):'')+btn('end','结束','')+'</div></div>'
+ if(s==='pair'){
+ ui+='<h2 class="head">启用本机键鼠</h2><small>连接可信 Wi-Fi 后开始设置</small>'+[['打开无线调试','进入系统设置的开发者选项，打开无线调试。'],['输入本机配对码','选择使用配对码配对，在 SkyDroid 通知中输入临时码。'],['检查鼠标与键盘','返回应用，测试点击、滚轮和按键，确认手机收到键鼠事件。']].map((a,i)=>'<div class="step"><b>'+(i+1)+'</b><div><b>'+a[0]+'</b><p>'+a[1]+'</p></div></div>').join('')
+ foot=btn('reset','模拟完成配对')+'<small>演示无需真实配对码</small>'
+ }else if(s==='run'||s==='done'){
+ ui='<div class="line"><b>计算器</b><small>本机应用</small></div><div class="result">'+(input[idx]||'0')+'</div><div class="keys">'+calcKeys.map((v,i)=>'<div class="key '+((idx===7?'=':input[idx].slice(-1))===v?'hot':i<4||i%4===3?'op':'')+'">'+v+'</div>').join('')+'</div>'
+ foot=notice
+ }else{
+ const home=['home','ask'].includes(s),unavailable=['lost','blocked'].includes(s)
+ const main=home?'准备好听你说了':s==='live'?muted?'话筒已静音':'正在聆听…':s==='lost'?'网络已断开':s==='blocked'?'服务暂不可用':s==='end'?'会话已结束':'控制已暂停'
+ const sub=home?'说出目标，让手机帮你操作':active?'下拉通知栏可随时停止':s==='pause'?'音视频与键鼠均已暂停':'已停止全部采集与控制'
+ let wave='<div class="pulse '+(audio?'wave':home?'':'gray')+'">'+(home||audio?[10,21,34,20,48,33,16,29,12].map((h,i)=>'<i style="height:'+h+'px;animation-delay:-'+i*.24+'s"></i>').join(''):icon(s==='pause'?'pause':s==='end'?'stop':unavailable?'disconnect':'mic'))+'</div>'
+ ui+='<div class="hero">'+wave+'<strong>'+main+'</strong><small>'+sub+'</small></div>'
+ ui+='<div class="box">'+row('cloud','Skydive',unavailable?'不可用':open?'已连接':'已登录')+row('mouse','本机键鼠',active?'已启用':home?'自检通过':'未启用')+row('screen','屏幕共享',active?'共享中':s==='pause'?'已暂停':'未开启')+'</div>'
+ foot=home?btn('ask','开始语音控制')+'<small>每次会话开始前由你授权</small>':open?notice:btn('reset',action)
+ if(s==='ask')overlay='<div class="sheet"><div>'+icon('screen')+'<h3>允许本次屏幕共享？</h3><p>系统授权示意 · 手机屏幕与话筒声音将发送给云端 Skydive。开始后可通过通知栏暂停或结束。</p>'+btn('live','同意并开始')+btn('home','取消','soft')+'</div></div>'
+ }
+ $('phone').innerHTML=top+'<div class="screen">'+ui+'</div><div class="foot">'+foot+'</div>'+overlay
+ $('flow').innerHTML=[['mic','手机麦克风','声音送往 Skydive',audio,muted&&open?'已静音':'未采集'],['screen','本机屏幕','画面送往 Skydive',active,'未共享'],['mouse','鼠标和键盘','只在本机执行操作',active,'未启用']].map(([i,t,d,yes,no])=>'<div class="track '+(yes?'active':'')+'"><div class="ico">'+icon(i)+'</div><div><b>'+t+'</b><small>'+d+'</small></div><span>'+(yes?(i==='mouse'?'已启用':'传输中'):s==='pause'?'已暂停':no)+'</span></div>').join('')
+ $('more').innerHTML=open?btn('lost',icon('disconnect')+'模拟断网','')+(s==='done'?'':btn('end',icon('stop')+'结束会话','')):s==='ask'?btn('home','取消授权',''):btn('pair',icon('wifi')+'首次配对','')+btn('blocked',icon('cloud')+'服务不可用','')
+}
+function go(a){
+ if(a==='mute'){muted=!muted;render();return}
+ clearInterval(timer)
+ if(a==='reset'){idx=0;a='home'}
+ if(['lost','end','home','blocked'].includes(a))muted=false
+ if(a==='run'){idx=0;timer=setInterval(()=>{idx++;if(idx===7){clearInterval(timer);state='done'}render()},650)}
+ state=a;render()
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b)go(b.dataset.a)})
+$('reset').insertAdjacentHTML('afterbegin',icon('reset'))
+render()
+</script>
+</html>

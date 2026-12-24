@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.skyphone.overlay",
+      "sha256_cert_fingerprints": [
+        "E8:A9:36:3E:D3:B6:F5:CE:B6:4D:61:37:75:AD:B4:0D:E4:1C:6C:9F:74:01:E1:33:20:35:76:88:C2:96:94:AA"
+      ]
+    }
+  }
+]

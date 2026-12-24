@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+*.apk
+*.aab
+app/libs/sherpa-onnx-*.aar
+app/src/main/assets/funasr/
+auth.json
+*auth*.json
+*.keystore
+*.jks

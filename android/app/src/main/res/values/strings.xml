@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SkyDroid</string>
+    <string name="accessibility_label">SkyDroid 语音控制</string>
+    <string name="accessibility_description">在你开始语音会话或自检后，执行点击、滑动、返回和文字输入。语音会话另需授权麦克风和屏幕共享，声音与画面会发送至云端。可随时在系统设置中关闭。</string>
+</resources>

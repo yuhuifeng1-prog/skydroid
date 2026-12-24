@@ -1,0 +1,35 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com[.]android.*")
+                includeGroupByRegex("androidx[.].*")
+                includeGroupByRegex("com[.]google[.]testing.*")
+                includeGroup("com.google.android.material")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com[.]android.*")
+                includeGroupByRegex("androidx[.].*")
+                includeGroupByRegex("com[.]google[.]testing.*")
+                includeGroup("com.google.android.material")
+            }
+        }
+        mavenCentral()
+        maven("https://jitpack.io") {
+            content { includeGroupByRegex("com[.]github[.]MuntashirAkon.*") }
+        }
+    }
+}
+
+rootProject.name = "SkyDroid"
+include(":app")

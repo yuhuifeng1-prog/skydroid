@@ -1,0 +1,677 @@
+<div id="sky-voice-preview" class="viz-carousel viz-dotted-background" aria-label="SkyDroid 手机交互" data-previous-label="上一款" data-next-label="下一款">
+  <section data-variant="轻点 · 连续对话" aria-label="轻点声球，连续对话">
+    <div class="sv-stage">
+      <div class="sv-phone sv-air" aria-label="连续对话">
+        <div class="sv-status"></div>
+        <div class="sv-brand"></div>
+        <div class="sv-main">
+          <button class="sv-link" data-go="link"></button>
+          <button class="sv-sphere" data-go="orb" aria-label="轻点声球开始对话">
+            <span class="sv-aura"></span>
+            <canvas width="648" height="648" aria-hidden="true"></canvas>
+            <span class="sv-orbicon"></span>
+          </button>
+          <div class="sv-headline" aria-live="polite"><h2>想让我做什么？</h2><p>轻点声球，开始连续对话</p></div>
+          <div class="sv-examples">
+            <button class="sv-example" data-go="sample"></button>
+            <button class="sv-change" data-go="change" aria-label="换一句示例"></button>
+          </div>
+          <div class="sv-airactions"></div>
+          <div class="sv-disclosure"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-variant="按住 · 单句指令" aria-label="按住说话，松开发送" hidden>
+    <div class="sv-stage">
+      <div class="sv-phone sv-tape" aria-label="单句指令">
+        <div class="sv-status"></div>
+        <div class="sv-brand"></div>
+        <div class="sv-tapemain">
+          <div class="sv-headrow"><button data-go="link" class="sv-link"></button><button data-go="end" class="sv-end"></button></div>
+          <div class="sv-tapetitle" aria-live="polite"><h2>按住说，松开执行</h2><p>一次只听一句，向上滑动可取消</p></div>
+          <div class="sv-deck">
+            <div class="sv-deckhead"><span class="sv-led"></span><span class="sv-recordstate">等待说话</span><b class="sv-clock">00:00.0</b></div>
+            <div class="sv-audioline"><canvas width="640" height="192" aria-hidden="true"></canvas></div>
+            <div class="sv-tracklabels"><span>− 2s</span><span>− 1s</span><span>0</span><span>+ 1s</span><span>+ 2s</span></div>
+          </div>
+          <div class="sv-preset"><strong>模拟口令</strong><button data-go="change"></button></div>
+          <div class="sv-sentence" aria-live="polite"></div>
+          <button class="sv-hold" data-go="hold"></button>
+          <div class="sv-disclosure"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-variant="悬浮 · 边看边说" aria-label="视频上方的悬浮语音控件" hidden>
+    <div class="sv-stage">
+      <div class="sv-phone sv-lake" aria-label="视频悬浮控件">
+        <div class="sv-film"><canvas width="840" height="1494" aria-hidden="true"></canvas></div>
+        <div class="sv-status"></div>
+        <div class="sv-vhead"><button class="sv-vbrand" data-go="settings" aria-label="SkyDroid 设置"></button><button class="sv-rotate" data-go="rotate" aria-label="切换横竖屏"></button></div>
+        <div class="sv-filmcopy"><div class="sv-channel"><span></span>山野放映室</div><h2>日落之后，在湖边</h2></div>
+        <div class="sv-player">
+          <button data-go="play" aria-label="暂停视频"></button>
+          <span class="sv-pos"></span>
+          <input type="range" min="0" max="268" value="96" aria-label="视频播放进度">
+          <span>04:28</span>
+        </div>
+        <button class="sv-float" data-go="float" aria-label="展开语音，拖动可移位"></button>
+        <div class="sv-bubble" hidden></div>
+      </div>
+    </div>
+  </section>
+</div>
+<style>
+#sky-voice-preview .sv-stage{height:696px;display:grid;place-items:center;min-width:0;padding:10px 0 16px;box-sizing:border-box;container-type:inline-size}
+#sky-voice-preview .sv-phone{
+ --sv-paper:light-dark(#f8fbfa,#0c201f);--sv-card:light-dark(#fff,#19312e);--sv-text:light-dark(#102c29,#f1faf7);--sv-sub:light-dark(#526f6b,#a4bfba);--sv-line:light-dark(#dfeae7,#2d4843);--sv-tint:light-dark(#e7f6ef,#183c33);--sv-accent:#03a58b;--sv-color:color-mix(in srgb,var(--sv-accent),var(--sv-text) 36%);
+ width:min(356px,100%);height:666px;position:relative;box-sizing:border-box;isolation:isolate;overflow:hidden;display:flex;flex-flow:column;background:var(--sv-paper);color:var(--sv-text);border-radius:40px;border:5px solid light-dark(#22302f,#4c5755);box-shadow:0 12px 25px -12px #10252744,0 2px 5px #0c18252b,inset 0 0 0 1px #ffffff17;
+ font:14px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-align:left;font-synthesis:weight;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+}
+#sky-voice-preview .sv-phone *{box-sizing:border-box;letter-spacing:normal}
+#sky-voice-preview .sv-phone [hidden]{display:none!important}
+#sky-voice-preview .sv-phone :is(h2,h3,p){margin:0;padding:0;font-family:inherit;line-height:1.4;color:inherit}
+#sky-voice-preview .sv-phone h2{font-size:24px;letter-spacing:-.8px;font-weight:700}
+#sky-voice-preview .sv-phone p{font-size:13px;color:var(--sv-sub);line-height:1.65}
+#sky-voice-preview .sv-phone button{padding:0;font:inherit;color:inherit;border:0;background:none;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;touch-action:manipulation;flex-shrink:0;min-height:44px;transition:background .18s,transform .16s,opacity .16s}
+#sky-voice-preview .sv-phone button:active{transform:scale(.964)}
+#sky-voice-preview .sv-phone button:disabled{opacity:.65}
+#sky-voice-preview .sv-phone svg{display:block;flex-shrink:0}
+#sky-voice-preview .sv-phone::after{position:absolute;content:"";height:4px;width:95px;left:calc(50% - 47.5px);bottom:8px;background:currentColor;opacity:.8;border-radius:99px;z-index:14;pointer-events:none}
+#sky-voice-preview .sv-status{flex:0 0 33px;position:relative;display:flex;align-items:center;justify-content:space-between;padding:1px 22px 0 25px;font:650 13px/1 "Segoe UI",sans-serif}
+#sky-voice-preview .sv-status:after{content:"";width:12px;height:12px;background:#111a1e;box-shadow:0 0 0 1.5px #0002,inset 0 0 0 3.7px #06090b;border-radius:50%;position:absolute;left:calc(50% - 6px);top:10px}
+#sky-voice-preview .sv-sig{display:flex;gap:5px;align-items:center;font-size:10px}
+#sky-voice-preview .sv-brand,#sky-voice-preview .sv-vhead{height:54px;flex-shrink:0;padding:0 14px 0 21px;display:flex;align-items:center;justify-content:space-between}
+#sky-voice-preview .sv-word{display:flex;align-items:center;gap:8px;font:700 20px/1 "Segoe UI",sans-serif;letter-spacing:-.8px}
+#sky-voice-preview .sv-brand .sv-word svg{color:var(--sv-color)}
+#sky-voice-preview .sv-brand button{width:44px;border-radius:50%}
+#sky-voice-preview .sv-phone .sv-link{font-size:12px;line-height:1.3;color:var(--sv-color);font-weight:550;gap:6px;position:relative;z-index:1}
+#sky-voice-preview .sv-link:before,#sky-voice-preview .sv-led{content:"";width:7px;height:7px;background:var(--sv-accent);border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--sv-accent) 11%,transparent)}
+#sky-voice-preview .sv-phone .sv-link[data-off]:before{background:var(--sv-sub);box-shadow:none}
+#sky-voice-preview .sv-disclosure{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--sv-sub);font-size:11.5px;line-height:1.4;margin-top:13px}
+#sky-voice-preview .sv-phone.sv-air{background:radial-gradient(ellipse 165% 59% at 49% 39%,color-mix(in srgb,var(--sv-accent) 13%,var(--sv-paper)),transparent 73%),var(--sv-paper)}
+#sky-voice-preview .sv-main{flex:1;display:flex;align-items:center;flex-direction:column;padding:1px 21px 32px;justify-content:flex-start}
+#sky-voice-preview .sv-main .sv-link:after{position:absolute;inset:7px -11px;content:"";border-radius:30px;background:color-mix(in srgb,var(--sv-card) 75%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--sv-accent) 10%,transparent);z-index:-1}
+#sky-voice-preview .sv-main .sv-sphere{position:relative;width:260px;height:259px;flex-shrink:0;border-radius:50%;isolation:isolate}
+#sky-voice-preview .sv-sphere canvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+#sky-voice-preview .sv-aura{width:76%;aspect-ratio:1;border-radius:50%;position:absolute;z-index:-1;box-shadow:0 17px 38px color-mix(in srgb,var(--sv-accent) 22%,transparent),0 0 0 13px color-mix(in srgb,var(--sv-card) 26%,transparent),0 0 0 14px color-mix(in srgb,var(--sv-accent) 10%,transparent),0 0 0 25px color-mix(in srgb,var(--sv-card) 12%,transparent)}
+#sky-voice-preview .sv-orbicon{color:#fff;filter:drop-shadow(0 2px 6px #003a5266)}
+#sky-voice-preview .sv-headline{text-align:center;margin-top:6px}
+#sky-voice-preview .sv-headline p{margin-top:7px;min-height:22px}
+#sky-voice-preview .sv-phone .sv-examples{margin:auto 0;display:flex;align-items:center;justify-content:center;max-width:100%;height:44px}
+#sky-voice-preview .sv-phone .sv-example{font-size:13px;gap:7px;padding-left:10px}
+#sky-voice-preview .sv-example svg{color:var(--sv-color)}
+#sky-voice-preview .sv-phone .sv-change{width:44px;color:var(--sv-sub);border-radius:100px}
+#sky-voice-preview .sv-airactions{width:100%;display:flex;gap:10px}
+#sky-voice-preview .sv-phone .sv-fill,#sky-voice-preview .sv-phone .sv-mutedbtn{background:var(--sv-text);color:var(--sv-paper);font-size:16px;font-weight:600;min-height:55px;flex:1;border-radius:30px}
+#sky-voice-preview .sv-phone .sv-mutedbtn{background:var(--sv-card);color:var(--sv-text);border:1px solid var(--sv-line)}
+#sky-voice-preview .sv-phone .sv-stop{color:light-dark(#b83c39,#ffa59d);background:light-dark(#ffe9e5,#472829)}
+#sky-voice-preview .sv-phone.sv-tape{
+ --sv-paper:light-dark(#f7f4eb,#232321);--sv-card:light-dark(#fffef8,#343431);--sv-text:light-dark(#272822,#fff8ec);--sv-sub:light-dark(#686962,#c5beaf);--sv-line:light-dark(#dedbd1,#53524b);--sv-accent:#ff6336;--sv-tint:light-dark(#ffe6d5,#633421);--sv-color:color-mix(in srgb,var(--sv-accent),var(--sv-text) 35%);
+ border-color:light-dark(#383731,#625f56)
+}
+#sky-voice-preview .sv-tapemain{padding:4px 21px 32px;flex:1;display:flex;flex-direction:column}
+#sky-voice-preview .sv-headrow,#sky-voice-preview .sv-preset,#sky-voice-preview .sv-deckhead,#sky-voice-preview .sv-tracklabels{display:flex;align-items:center;justify-content:space-between}
+#sky-voice-preview .sv-tape .sv-link{color:var(--sv-sub)}
+#sky-voice-preview .sv-tape .sv-link:before{background:light-dark(#278066,#5ecb97);box-shadow:none}
+#sky-voice-preview .sv-headrow .sv-end{font-size:12px;color:var(--sv-sub)}
+#sky-voice-preview .sv-tapetitle{margin:12px 0 21px}
+#sky-voice-preview .sv-tapetitle h2{font-size:25px}
+#sky-voice-preview .sv-tapetitle p{margin-top:5px}
+#sky-voice-preview .sv-deck{background:light-dark(#262925,#11130f);color:#fff9ea;padding:16px 15px 13px;border-radius:21px;box-shadow:inset 0 0 0 1px #fff2,0 4px 10px -5px #30251750}
+#sky-voice-preview .sv-deckhead{height:24px;justify-content:start;gap:8px;font-size:12px}
+#sky-voice-preview .sv-clock{margin-left:auto;font:500 19px/1.2 "Bahnschrift","SFMono-Regular",monospace;font-variant-numeric:tabular-nums}
+#sky-voice-preview .sv-audioline{height:99px;position:relative;margin-top:9px}
+#sky-voice-preview .sv-audioline canvas{width:100%;height:100%;display:block}
+#sky-voice-preview .sv-tracklabels{font:10px/1.25 "Consolas",monospace;color:#c1c6bb;margin-top:2px}
+#sky-voice-preview .sv-preset{margin-top:auto;font-size:13px}
+#sky-voice-preview .sv-preset button{gap:4px;font-size:12px;color:var(--sv-sub)}
+#sky-voice-preview .sv-sentence{display:flex;align-items:center;gap:10px;background:var(--sv-card);border-radius:16px;border:1px solid var(--sv-line);padding:12px;margin-bottom:auto;min-height:68px}
+#sky-voice-preview .sv-sentence>span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sv-tint);color:var(--sv-color);flex-shrink:0}
+#sky-voice-preview .sv-sentence strong{font-size:15px;font-weight:600;display:block}
+#sky-voice-preview .sv-sentence small{font-size:11.5px;color:var(--sv-sub);display:block;margin-top:2px}
+#sky-voice-preview .sv-tape .sv-hold{background:var(--sv-accent);font-size:17px;font-weight:700;min-height:62px;border-radius:18px;color:#241b14;box-shadow:0 4px 0 color-mix(in srgb,var(--sv-accent),#561206 36%);touch-action:none;-webkit-touch-callout:none}
+#sky-voice-preview .sv-tape .sv-hold[data-down]{transform:translateY(3px);box-shadow:none}
+#sky-voice-preview .sv-tape .sv-hold[data-cancel]{background:var(--sv-text);color:var(--sv-paper)}
+</style>
+<style>
+#sky-voice-preview .sv-phone.sv-lake{
+ --sv-paper:light-dark(#122036,#0a1326);--sv-card:light-dark(#1e304a,#16263e);--sv-text:light-dark(#fff,#f2f6ff);--sv-sub:light-dark(#bfcde0,#b4c4d8);--sv-line:light-dark(#394960,#35445b);--sv-accent:#7bf3d2;--sv-color:var(--sv-accent);--sv-tint:light-dark(#244f56,#204341);
+ background:var(--sv-paper);transition:width .32s,height .32s,border-radius .32s
+}
+#sky-voice-preview .sv-film,#sky-voice-preview .sv-film:after{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#sky-voice-preview .sv-film canvas{display:block;width:100%;height:100%;object-fit:cover}
+#sky-voice-preview .sv-film:after{content:"";z-index:0;background:linear-gradient(180deg,#080f286e,transparent 25%,transparent 62%,#0715302b 70%,#09122bd9 96%)}
+#sky-voice-preview .sv-vhead{padding:0 12px 0 18px}
+#sky-voice-preview .sv-vhead .sv-vbrand{font-size:14px;font-weight:600;gap:6px}
+#sky-voice-preview .sv-vhead .sv-rotate{width:44px}
+#sky-voice-preview .sv-filmcopy{margin:auto 21px 10px}
+#sky-voice-preview .sv-channel{font-size:13px;display:flex;align-items:center;gap:7px;margin-bottom:9px}
+#sky-voice-preview .sv-channel span{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 58% 37%,#fff8bd 16%,transparent 18%),linear-gradient(30deg,#284b6e 41%,transparent 42%),linear-gradient(-30deg,#57789c 42%,transparent 43%),#ffb38d;border:1px solid #ffffffb8}
+#sky-voice-preview .sv-lake .sv-filmcopy h2{font-size:20px;font-weight:550}
+#sky-voice-preview .sv-player{display:flex;align-items:center;gap:10px;font:12px/1 "Bahnschrift","Segoe UI",sans-serif;margin:0 21px 25px 10px;font-variant-numeric:tabular-nums}
+#sky-voice-preview .sv-player button{width:44px;margin-right:-7px}
+#sky-voice-preview .sv-player input{flex:1;min-width:0;appearance:none;padding:0;margin:0;height:44px;border:0;background:linear-gradient(to right,#fff var(--sv-progress),#ffffff63 var(--sv-progress)) no-repeat center / 100% 3px;accent-color:#fff}
+#sky-voice-preview .sv-player input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:white}
+#sky-voice-preview .sv-phone .sv-float{position:absolute;z-index:3;min-width:64px;height:52px;padding:0 14px;top:55%;right:12px;touch-action:none;box-shadow:0 4px 15px #09173245,0 0 0 1px #ffffff4a;background:var(--sv-paper);color:var(--sv-accent);border-radius:26px;font-weight:600;font-size:13px;-webkit-touch-callout:none}
+#sky-voice-preview .sv-float:active{cursor:grabbing}
+#sky-voice-preview .sv-float b{width:6px;height:6px;border-radius:50%;background:var(--sv-accent)}
+#sky-voice-preview .sv-lake .sv-bubble{position:absolute;z-index:4;bottom:21px;left:12px;right:12px;background:var(--sv-paper);border:1px solid var(--sv-line);box-shadow:0 12px 32px #0116304d;border-radius:25px;padding:8px 14px 13px;animation:sv-up .23s ease-out}
+#sky-voice-preview .sv-brow{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+#sky-voice-preview .sv-brow .sv-wave{color:var(--sv-accent)}
+#sky-voice-preview .sv-brow button{width:44px;margin-left:auto;margin-right:-6px}
+#sky-voice-preview .sv-bubble .sv-bcommand{font-size:13px;color:var(--sv-accent);justify-content:flex-start;margin-bottom:4px;width:100%}
+#sky-voice-preview .sv-bbuttons{display:flex;align-items:center;gap:8px}
+#sky-voice-preview .sv-bbuttons button{flex:1;border-radius:24px;background:var(--sv-card);font-size:13px}
+#sky-voice-preview .sv-bbuttons button:last-child{background:#422c3b;color:#ffbbae}
+#sky-voice-preview .sv-bubble p{font-size:11px;margin:9px 0 0;text-align:center}
+#sky-voice-preview .sv-phone.sv-wide{width:min(100%,642px);height:344px;border-radius:30px}
+#sky-voice-preview .sv-wide .sv-status{display:none}
+#sky-voice-preview .sv-wide .sv-filmcopy{margin-bottom:0}
+#sky-voice-preview .sv-wide .sv-player{margin-bottom:16px}
+#sky-voice-preview .sv-wide .sv-bubble{width:min(258px,calc(100% - 24px));bottom:71px;left:auto}
+#sky-voice-preview .sv-wide:has(.sv-bubble:not([hidden])) .sv-filmcopy{visibility:hidden}
+#sky-voice-preview .sv-wide .sv-film canvas{object-position:50% 46%}
+#sky-voice-preview .sv-phone .sv-wave{display:inline-flex;align-items:center;gap:3px;height:30px}
+#sky-voice-preview .sv-wave i{display:block;height:var(--amp);width:3px;border-radius:3px;background:currentColor}
+#sky-voice-preview .sv-wave[data-animate] i{animation:sv-talk .74s ease-in-out infinite alternate;animation-delay:var(--phase)}
+#sky-voice-preview .sv-air .sv-wave{gap:5px;height:52px}
+#sky-voice-preview .sv-air .sv-wave i{width:5px}
+@keyframes sv-talk{0%{transform:scaleY(.35)}100%{transform:scaleY(1.1)}}
+@keyframes sv-up{from{opacity:.4;transform:translateY(13px)}}
+#sky-voice-preview .sv-mask{position:absolute;inset:0;background:light-dark(#091b244f,#030b138c);display:flex;align-items:flex-end;z-index:12}
+#sky-voice-preview .sv-sheet{background:var(--sv-card);color:var(--sv-text);width:100%;border-radius:27px 27px 0 0;padding:13px 20px 31px;animation:sv-up .22s ease-out;box-shadow:0 -7px 34px #0811251a}
+#sky-voice-preview .sv-sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+#sky-voice-preview .sv-sheethead h3{font-size:19px;font-weight:650}
+#sky-voice-preview .sv-sheethead button{width:44px;margin-right:-7px;border-radius:50%}
+#sky-voice-preview .sv-sheetrow{min-height:57px;display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid var(--sv-line);width:100%;font-size:14px}
+#sky-voice-preview .sv-phone .sv-sheetrow button{min-height:44px;font-size:13px}
+#sky-voice-preview .sv-sheetrow>div{display:flex;align-items:center;gap:2px}
+#sky-voice-preview .sv-sheetrow>div button{position:relative;z-index:0;padding:0 10px}
+#sky-voice-preview .sv-sheetrow button[aria-pressed=true]{font-weight:650;color:var(--sv-color)}
+#sky-voice-preview .sv-sheetrow button[aria-pressed=true]:after{content:"";position:absolute;inset:5px 0;z-index:-1;background:var(--sv-tint);border-radius:12px}
+#sky-voice-preview .sv-sheet .sv-key{color:var(--sv-color);font-weight:600}
+#sky-voice-preview .sv-sheet .sv-detail{border-radius:16px;margin:10px 0 14px;padding:14px;background:var(--sv-paper);font-size:12.5px}
+#sky-voice-preview .sv-sheet .sv-fill{width:100%;min-height:48px;font-size:15px;margin-top:10px}
+#sky-voice-preview .sv-sheet .sv-allow{display:flex;align-items:flex-start;gap:12px;margin:14px 0;padding:11px 0}
+#sky-voice-preview .sv-allow svg{color:var(--sv-color);margin-top:1px}
+#sky-voice-preview .sv-allow strong{font-weight:600}
+#sky-voice-preview .sv-allow p{font-size:12px;margin-top:4px}
+#sky-voice-preview .sv-phone .sv-toast{position:absolute;bottom:97px;left:50%;transform:translateX(-50%);padding:10px 14px;min-width:max-content;max-width:95%;background:var(--sv-text);color:var(--sv-paper);border-radius:24px;font-size:12.5px;z-index:13;box-shadow:0 4px 12px #0001;pointer-events:none}
+#sky-voice-preview .sv-wide .sv-sheet{padding:5px 20px 20px}
+#sky-voice-preview .sv-wide .sv-sheetrow{min-height:46px}
+#sky-voice-preview .sv-wide .sv-sheethead{margin-bottom:0}
+#sky-voice-preview .sv-wide .sv-sheet .sv-detail{padding:7px 10px;margin:5px 0;font-size:12px}
+#sky-voice-preview .sv-wide .sv-sheet .sv-allow{margin:4px 0;padding:6px 0}
+#sky-voice-preview .sv-wide .sv-sheet .sv-fill{min-height:44px;margin-top:4px}
+@container(max-width:575px){
+ #sky-voice-preview .sv-phone.sv-wide{height:clamp(226px,59cqw,326px)}
+ #sky-voice-preview .sv-phone.sv-wide:has(.sv-mask){height:344px}
+ #sky-voice-preview .sv-wide .sv-filmcopy{margin: auto 18px 0}
+ #sky-voice-preview .sv-wide .sv-filmcopy h2{font-size:16px}
+ #sky-voice-preview .sv-wide .sv-channel{display:none}
+ #sky-voice-preview .sv-wide .sv-float{max-height:44px}
+ #sky-voice-preview .sv-wide .sv-vhead{height:44px}
+ #sky-voice-preview .sv-wide .sv-player{margin-bottom:11px}
+ #sky-voice-preview .sv-wide .sv-bubble{top:45px;bottom:auto;right:11px;padding:0 10px 7px;width:min(286px,calc(100% - 22px));border-radius:19px}
+ #sky-voice-preview .sv-wide .sv-bubble .sv-bcommand{margin:0;padding:0 6px}
+ #sky-voice-preview .sv-wide .sv-bubble .sv-brow{float:right;justify-content:end}
+ #sky-voice-preview .sv-wide .sv-brow .sv-wave,#sky-voice-preview .sv-wide .sv-brow>svg{display:none}
+ #sky-voice-preview .sv-wide .sv-brow>span{display:none}
+ #sky-voice-preview .sv-wide .sv-bubble .sv-bcommand{width:calc(100% - 41px)}
+ #sky-voice-preview .sv-wide .sv-bubble p{margin-top:3px}
+}
+@media(max-width:370px){
+ #sky-voice-preview .sv-stage .sv-phone{border-width:4px;border-radius:31px}
+ #sky-voice-preview .sv-phone :is(.sv-main,.sv-tapemain){padding-inline:16px}
+ #sky-voice-preview .sv-phone .sv-headline h2,#sky-voice-preview .sv-phone .sv-tapetitle h2{font-size:22px}
+ #sky-voice-preview .sv-phone .sv-sheet{padding-inline:15px}
+ #sky-voice-preview .sv-phone .sv-tapetitle{margin:9px 0 17px}
+ #sky-voice-preview .sv-tape .sv-sentence strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#sky-voice-preview .sv-phone,#sky-voice-preview .sv-phone *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(() => {
+const root=document.getElementById("sky-voice-preview");
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const icons={
+ mic:'M9 5a3 3 0 1 1 6 0v7a3 3 0 0 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',
+ off:'M9 5a3 3 0 1 1 6 0v6M9 9v3a3 3 0 0 0 4 2.82M5 10v2a7 7 0 0 0 11.5 5.4M19 10v2q0 1.4-.5 2.5M12 19v3M9 22h6M2 2l20 20',
+ sliders:'M3 6h3m5 0h10M3 17h10m5 0h3M6 6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',
+ mark:'M1 11v2m3-5v8m4-11v14m4-16v18m4-13v8m4-10v12m3-8v4',
+ right:'m9 5 7 7-7 7',down:'m5 9 7 7 7-7',close:'M6 6l12 12M6 18 18 6',
+ stop:'M7 5h10q2 0 2 2v10q0 2-2 2H7q-2 0-2-2V7q0-2 2-2Z',
+ lock:'M6 10h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ change:'M3 11a9 9 0 0 1 15.5-5L21 9M21 4v5h-5M21 13a9 9 0 0 1-15.5 5L3 15M8 15H3v5',
+ sparkle:'M9 4q1.3 8 8 9-6.7 1-8 9-1.3-8-8-9 6.7-1 8-9Zm10-2v6m-3-3h6',
+ monitor:'M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM12 18v3m-4 0h8',
+ play:'M6 4.7q0-1.6 1.4-.7L20 11.2q1.4.8 0 1.6L7.4 20q-1.4.9-1.4-.7Z',
+ pause:'M6 4h4v16H6ZM14 4h4v16h-4Z',
+ rotate:'M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4M9 9h6v6H9Z',
+ small:'M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5',
+ check:'m4 12 5 5L20 6',keyboard:'M2 5h20v14H2ZM5 9h.3M9 9h.3M13 9h.3M17 9h.3M5 12h.3M9 12h.3M13 12h.3M17 12h.3M8 15h8',
+ seek:'M3 5v14l9-7ZM12 5v14l9-7Z',
+ up:'M12 20V4m-7 7 7-7 7 7',wifi:'M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0M12 20h.01'
+};
+function icon(k,n=20){
+ const solid=['pause','play','stop'].includes(k);
+ return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+(solid?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(solid?.65:k==='mark'?2.3:1.85)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+}
+function wave(live){
+ return '<span class="sv-wave" '+(live&&!reduced?'data-animate':'')+'>'+[23,53,81,44,98,65,29].map((h,i)=>'<i style="--amp:'+h+'%;--phase:-'+(i*0.27)+'s"></i>').join('')+'</span>'
+}
+const pad=n=>String(Math.floor(n)).padStart(2,'0');
+const time=n=>pad(n/60)+':'+pad(n%60);
+const tau=Math.PI*2;
+function orb(canvas,t,live,muted,accent){
+ const ctx=canvas.getContext('2d'), R=239;
+ ctx.clearRect(0,0,648,648);ctx.save();ctx.translate(324,324);
+ const sea=muted?'#81989e':accent;
+ let grd=ctx.createRadialGradient(-108,-155,9,3,-15,290);
+ [[0,'#ecfffd'],[.28,muted?'#dce7ea':'#93f5e2'],[.56,sea],[.81,muted?'#596e85':'#08758a'],[1,muted?'#99aab6':'#66e6da']].forEach(v=>grd.addColorStop(...v));
+ ctx.beginPath();ctx.arc(0,0,R,0,tau);ctx.clip();ctx.fillStyle=grd;ctx.fillRect(-R,-R,R*2,R*2);
+ const f=Math.sin(t*.84),amp=live?1.3:.82;
+ for(let l=0;l<3;l++){
+  ctx.save();ctx.rotate([-.57,.56,-.26][l]+.09*f);
+  const grad=ctx.createLinearGradient(-215,0,200,0);
+  grad.addColorStop(0,'#f2ffff16');grad.addColorStop(.3,l===1?'#008b9552':'#defffbad');grad.addColorStop(.68,l===1?'#e9fffec2':'#b3ffff63');grad.addColorStop(1,'#ebffff11');
+  ctx.strokeStyle=grad;ctx.lineWidth=1.25;
+  for(let i=0;i<67;i++){
+   const v=(i-33)/33;
+   ctx.beginPath();
+   for(let x=-250;x<=253;x+=5){
+     const k=x/243;
+     const y=27*(l-1)+v*(100+Math.sin(3*k+2.6*l+t*.55)*65)+amp*(61*Math.sin(k*3.6+l*2.2+t*.68+v*1.5)+44*Math.cos(k*2.3+v*1.8+t*.56+l))+(l===1?48:-23)*k*k;
+     ctx.lineTo(x,y)
+   }
+   ctx.stroke()
+  }
+  ctx.restore()
+ }
+ grd=ctx.createRadialGradient(0,0,0,0,0,R);
+ [[0,'#003e545c'],[.54,'#00556412'],[.82,'#eaffff06'],[.94,'#b6ffff5e'],[1,'#f5ffffd4']].forEach(v=>grd.addColorStop(...v));ctx.fillStyle=grd;ctx.fillRect(-R,-R,R*2,R*2);
+ ctx.restore()
+}
+function tape(canvas,t,active,acc){
+ const c=canvas.getContext('2d'),w=640,h=192;c.clearRect(0,0,w,h);
+ for(let i=0;i<=64;i++){
+  const x=i*10; c.fillStyle=i%8?'#ffffff35':'#ffffff80';c.fillRect(x,180,1,i%8?6:12);
+  const e=0.09+Math.pow(Math.abs(Math.sin(i*.12+1)*Math.cos(i*.176)),1.65)*.91;
+  const level=active?(.2+.77*Math.abs(Math.sin(i*.19+t*6)))*(.4+.55*Math.abs(Math.sin(i*1.4+t*3))):e*(.55+.45*Math.abs(Math.sin(i*4.2+.32)));
+  const d=9+level*124;c.fillStyle=i<32?acc:'#f0eadb';c.globalAlpha=i<32?1:active?.86:.61;
+  c.beginPath();c.roundRect(x-2.9,83-d/2,5.8,d,3);c.fill();c.globalAlpha=1
+ }
+ c.fillStyle=acc;c.fillRect(318,4,3,172);c.beginPath();c.moveTo(310,1);c.lineTo(329,1);c.lineTo(319,13);c.fill()
+}
+function mountain(canvas){
+ const w=840,h=1494,ctx=canvas.getContext('2d');
+ const scene=document.createElement('canvas');scene.width=w;scene.height=h;
+ const c=scene.getContext('2d');let seed=317;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ function gradient(y1,y2,colors){const g=c.createLinearGradient(0,y1,0,y2);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+ c.fillStyle=gradient(0,890,['#2d4e89','#5f8fc1','#c6b5bf','#ffac87','#ffde9e']);c.fillRect(0,0,w,h);
+ let g=c.createRadialGradient(488,605,20,488,605,397);g.addColorStop(0,'#ffdf9bd9');g.addColorStop(.8,'#ff89621b');g.addColorStop(1,'#ff936000');c.fillStyle=g;c.fillRect(0,0,w,h);
+ for(let j=0;j<23;j++){
+   const x=rand()*w,y=rand()*550+98,s=rand()*230;
+   for(let i=0;i<29;i++){
+    c.fillStyle=j%3?'#ffe3c310':'#f3c8c713';c.beginPath();c.ellipse(x+(rand()-.5)*s*2,y+rand()*22,rand()*s*.74,1+rand()*7,-.065,0,tau);c.fill()
+   }
+ }
+ c.fillStyle='#fff4c4';c.beginPath();c.arc(478,596,74,0,tau);c.fill();
+ for(let i=0;i<10;i++){c.fillStyle='#ffd59873';c.fillRect(352,620+rand()*52,220,rand()*3)}
+ function ridge(heights,tone,rock,trees){
+   c.beginPath();c.moveTo(0,886);
+   for(let x=0;x<=w;x+=2){
+    const k=x/w*(heights.length-1),j=Math.floor(k),r=k-j;
+    let y=heights[j]*(1-r)+(heights[j+1]||0)*r+rock*(12*Math.cos(x*.02)+8*Math.sin(.05*x)+3*Math.sin(.094*x)+rand()*3);
+    c.lineTo(x,y);
+    if(trees&&rand()<.42){let v=rand()*trees;c.lineTo(x+2,y-v);c.lineTo(x+4,y)}
+   }
+   c.lineTo(w,886);c.closePath();c.fillStyle=tone;c.fill()
+ }
+ ridge([596,640,607,679,661,709,676,620,580,510,522,458],'#b4828c',.8);
+ ridge([465,550,579,631,638,687,741,709,707,667,614,600],'#836f89',.88);
+ ridge([675,664,681,721,731,782,798,753,676,665,585,522],'#5b617c',.64,8);
+ ridge([552,630,653,748,752,784,828,844,837,799,737,680],'#3f5272',.66,16);
+ ridge([723,757,821,849,862,879,880,878,856,820,776,743,722],'#253f5e',.45,32);
+ c.save();c.translate(0,1754);c.scale(1,-1);c.drawImage(scene,0,0,w,877,0,0,w,877);c.restore();
+ c.fillStyle=gradient(877,h,['#1d466425','#163c6188','#0c2c50cc','#09213b']);c.fillRect(0,877,w,h-877);
+ for(let i=0;i<3700;i++){const y=878+rand()*578;const x=rand()*w;const dx=Math.abs(474-x);const glint=dx<rand()*(y-815)*.37;
+   c.fillStyle=glint?'#ffd29865':rand()>.43?'#7593ad25':'#112c4b24';c.fillRect(x,y,rand()*48+2,rand()*2+1)
+ }
+ function pine(x,y,H){
+   c.fillStyle='#132f43';c.fillRect(x-H*.012,y-H,H*.024,H);
+   for(let i=0;i<85;i++){
+    const d=i/85,a=y-H+d*H*.84,r=H*(.016+d*(.04+rand()*.14)),s=rand()>.5?1:-1;
+    c.beginPath();c.moveTo(x,a);c.lineTo(x+r*s,a+r*.98);c.lineTo(x,a+r*.54);c.fill()
+   }
+ }
+ for(let j=0;j<84;j++){let x=rand()*207;pine(x,1160-x*.26,(219-x)*rand()+60)}
+ c.fillStyle='#112b42';c.beginPath();c.moveTo(0,1020);c.lineTo(225,1090);c.lineTo(362,1142);c.lineTo(0,1325);c.fill();
+ for(let j=0;j<80;j++){let x=rand()*480;pine(w-x,1500-x*.18,(580-x)*rand()*.6+34)}
+ pine(49,1140,486);pine(118,1104,277);pine(759,1440,491);
+ for(let j=0;j<30000;j++){c.fillStyle=rand()>.5?'#fff1de16':'#07152c12';c.fillRect(rand()*w,rand()*h,1.5,1.5)}
+ return t=>{
+   ctx.drawImage(scene,0,0);
+   for(let i=0;i<80;i++){
+    const y=885+i*3.8,x=460+Math.sin(i*18.2+t*.42)*i*.87;
+    ctx.fillStyle='rgba(255,220,156,'+(.12+.11*Math.sin(i+t*1.8))+')';ctx.fillRect(x,y,14+17*Math.sin(i*14+t),2)
+   }
+   for(let i=0;i<6;i++){
+    let x=(118+i*46+t*5.8)%960-35,y=420+Math.sin(i*4.5)*46-i*14,b=Math.sin(t*2.3+i)*4;
+    ctx.beginPath();ctx.moveTo(x-11,y-b);ctx.quadraticCurveTo(x-3,y-3,x,y+5);ctx.quadraticCurveTo(x+4,y-3,x+11,y-b);ctx.strokeStyle='#364566';ctx.lineWidth=2.7;ctx.stroke()
+   }
+   ctx.save();ctx.translate(421+Math.sin(t*.11)*52,998+Math.sin(t*1.2)*2);
+   ctx.fillStyle='#162f48';ctx.beginPath();ctx.moveTo(-65,-10);ctx.quadraticCurveTo(-4,-3,65,-10);ctx.lineTo(47,4);ctx.lineTo(-42,4);ctx.fill();
+   ctx.fillRect(-9,-41,3,34);ctx.fillStyle='#ffdd91';ctx.fillRect(-12,-37,9,12);
+   ctx.fillStyle='#172f485e';ctx.fillRect(-49,12,95,2);ctx.fillRect(-70,17,90,2);ctx.restore()
+ }
+}
+const examples=[
+ ['暂停正在播放的视频','视频已暂停','pause','视频播放'],
+ ['把视频快进十秒','已快进 10 秒','seek','视频播放'],
+ ['返回手机桌面','已返回桌面','monitor','系统导航'],
+ ['向上滚动一页','已向上滚动','up','页面浏览']
+];
+const restored=window.openai?.widgetState?.privateContent;
+const phones=Array.from(root.querySelectorAll('.sv-phone'));
+const models=[];
+function remember(){
+ const content=models.map(m=>({net:m.net,fast:m.fast,example:m.example,side:m.side,y:m.y}));
+ if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:null,privateContent:{screens:content}}).catch(()=>{})
+}
+phones.forEach((phone,index)=>{
+ const a=index===0,b=index===1,c=index===2;
+ const q=s=>phone.querySelector(s);
+ const saved=restored?.screens?.[index];
+ const model={net:saved?.net==='Wi-Fi'?'Wi-Fi':'5G',fast:!!saved?.fast,example:Number.isInteger(saved?.example)&&examples[saved.example]?saved.example:(b?1:0),side:saved?.side==='left'?'left':'right',y:Number.isFinite(saved?.y)?Math.min(.73,Math.max(.18,saved.y)):.55};
+ models.push(model);
+ const design={accent:['#03a58b','#ff6936','#7bf3d2'][index],motion:true,scale:100};
+ let linked=true,session=!a,muted=false,phase='idle',msg='',timer=0,stamp=performance.now(),last=stamp,seconds=0,wide=false,menu='',pending='',pressed=null,drag=null,dragged=false,startedAt=0,elapsed=0,clip=96,playing=true,open=false,banner=0,frame=0;
+ const frameCanvas=q('canvas'),landscape=c?mountain(frameCanvas):null;
+ const btn=(act,label,cl='',name='')=>'<button class="'+cl+' cursor-interaction" data-go="'+act+'" '+(name?'aria-label="'+name+'"':'')+'>'+label+'</button>';
+ const hideSheet=()=>{menu='';q('.sv-mask')?.remove();Array.from(phone.children).forEach(el=>el.inert=false)};
+ const reply=txt=>{
+  q('.sv-toast')?.remove();clearTimeout(banner);
+  let t=document.createElement('div');t.className='sv-toast';t.setAttribute('role','status');t.textContent=txt;phone.append(t);banner=setTimeout(()=>t.remove(),1850)
+ };
+ const setStatus=()=>{
+  q('.sv-status').innerHTML='<span>9:41</span><span class="sv-sig">'+(model.net==='Wi-Fi'?icon('wifi',15):'5G')+'<svg width="17" height="13" viewBox="0 0 17 13" fill="currentColor"><path d="M1 12V9h2v3Zm4 0V6h2v6Zm4 0V3h2v9Zm4 0V0h2v12Z"/></svg><svg width="21" height="12" viewBox="0 0 22 12"><rect x=".7" y="1" width="18" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="2.5" y="2.7" width="13" height="6.6" rx="1" fill="currentColor"/><path d="M21 4v4" stroke="currentColor" stroke-width="1.6"/></svg></span>';
+ };
+ if(!c){
+  q('.sv-brand').innerHTML='<span class="sv-word">'+icon('mark',25)+'SkyDroid</span>'+btn('settings',icon('sliders',21),'','设置');
+  q('[data-go=change]').innerHTML=icon('change',15)+(b?'换一句':'')
+ }else{
+  q('.sv-vbrand').innerHTML=icon('mark',20)+'SkyDroid '+icon('down',14);
+  q('.sv-player input').addEventListener('input',e=>{clip=Number(e.target.value);updatePlayer()})
+ }
+ function updatePlayer(){
+  q('.sv-pos').textContent=time(clip);
+  const range=q('.sv-player input');range.value=Math.round(clip);range.style.setProperty('--sv-progress',clip/2.68+'%');
+ }
+ function positionFloat(){
+   const e=q('.sv-float');e.style.left=model.side==='left'?'12px':'auto';e.style.right=model.side==='right'?'12px':'auto';
+   e.style.top=Math.round((wide?Math.max(.24,Math.min(.41,model.y)):model.y)*100)+'%'
+ }
+ function update(){
+   setStatus();
+   if(!c){
+    const link=q('.sv-link');
+    link.innerHTML=(linked?'键鼠已就绪':'键鼠待激活')+' · '+model.net+icon('right',13);link.toggleAttribute('data-off',!linked)
+   }
+   const ex=examples[model.example],running=phase==='run';
+   if(a){
+    const h=q('h2'),sub=q('.sv-headline p'),sphere=q('.sv-sphere');
+    h.textContent=!linked?'先连接本机键鼠':!session?(msg||'想让我做什么？'):muted?'麦克风已静音':running?'正在执行…':phase==='done'?ex[1]:'我在听';
+    sub.innerHTML=!linked?'激活后即可使用手机流量':!session?'轻点声球，开始连续对话':muted?'屏幕仍在共享':running?'「'+ex[0]+'」':'连续对话　<span class="sv-time">'+time(seconds)+'</span>';
+    q('.sv-orbicon').innerHTML=muted?icon('off',44):phase==='done'?icon('check',48):wave(session);
+    sphere.setAttribute('aria-label',!session?'开始对话':muted?'恢复麦克风':'静音');
+    q('.sv-example').innerHTML=icon('sparkle',16)+'试说「'+ex[0]+'」';
+    q('.sv-examples').style.visibility=muted||!linked?'hidden':'visible';
+    q('.sv-example').disabled=running;q('.sv-change').disabled=running;
+    q('.sv-airactions').innerHTML=!session?btn('start',icon(linked?'mic':'keyboard',21)+(linked?'开始语音控制':'激活本机键鼠'),'sv-fill'):
+      btn('mute',icon(muted?'mic':'off',19)+(muted?'恢复':'静音'),'sv-mutedbtn')+btn('end',icon('stop',19)+'停止','sv-fill sv-stop');
+    q('.sv-disclosure').innerHTML=icon(session?'monitor':'lock',14)+(session?'正在共享屏幕 · '+model.net+' · '+(model.fast?'极速':'标准'):'启动后将共享屏幕和麦克风')
+   }else if(b){
+    const down=phase==='hold',cancel=phase==='cancel',done=phase==='done',hold=q('.sv-hold');
+    q('.sv-end').textContent=session?'结束共享':'开启共享';
+    q('h2').textContent=!linked?'等待激活键鼠':!session?'已停止共享':down?'松开即可执行':cancel?'松开取消':running?'正在执行…':done?ex[1]:'按住说，松开执行';
+    q('.sv-tapetitle p').textContent=!linked?'请先用 Wi-Fi 激活本机键鼠':!session?'重新开启后可按住说话':down?'上滑取消本次指令':cancel?'滑回按钮可继续说话':done?'执行完毕，麦克风已关闭':running?'正在模拟键鼠操作':'一次只听一句，向上滑动可取消';
+    q('.sv-recordstate').textContent=down?'正在收音':cancel?'准备取消':running?'处理中':done?'已完成':session?'等待说话':'未共享';
+    q('.sv-sentence').innerHTML='<span>'+icon(done?'check':ex[2],22)+'</span><div><strong>'+ex[0]+'</strong><small>'+ex[3]+' · '+(model.fast?'极速':'标准')+'</small></div>';
+    hold.innerHTML=icon(!linked?'keyboard':!session?'monitor':cancel?'close':'mic',22)+(!linked?'激活本机键鼠':!session?'开启共享':down?'松开执行':cancel?'松开取消':running?'执行中':'按住说话');
+    hold.toggleAttribute('data-down',down||cancel);hold.toggleAttribute('data-cancel',cancel);
+    hold.disabled=running;
+    q('.sv-preset button').disabled=!!pressed||running;
+    q('.sv-disclosure').innerHTML=icon(session?'monitor':'lock',14)+(session?'屏幕共享中 · 仅按住时收音':'麦克风和屏幕共享已关闭');
+    updateTimer();
+   }else{
+    const floater=q('.sv-float'),panel=q('.sv-bubble'),player=q('[data-go=play]');
+    player.innerHTML=icon(playing?'pause':'play',21);player.setAttribute('aria-label',playing?'暂停视频':'播放视频');
+    q('.sv-rotate').innerHTML=icon(wide?'small':'rotate',20);
+    floater.hidden=open;
+    floater.innerHTML=(!session?icon('mic',19):muted?icon('off',19):wave(true))+(session?(muted?'已静音':'语音'):'开启');
+    positionFloat();
+    panel.hidden=!open;
+    if(open)panel.innerHTML='<div class="sv-brow">'+(muted?icon('off'):wave(true))+'<span>'+(muted?'已静音':running?'正在执行…':msg||'我在听')+'</span>'+btn('collapse',icon('down',18),'','收起语音面板')+'</div>'+
+      btn(muted?'mute':'sample',muted?'恢复收音继续控制':icon('sparkle',15)+'试说「'+(playing?'暂停视频':'继续播放')+'」','sv-bcommand')+
+      '<div class="sv-bbuttons">'+btn('mute',icon(muted?'mic':'off',17)+(muted?'恢复':'静音'))+btn('end',icon('stop',16)+'停止')+'</div><p>正在共享屏幕 · '+model.net+' · <span class="sv-time">'+time(seconds)+'</span></p>';
+    updatePlayer()
+   }
+ }
+ function pairPage(){
+  return '<div class="sv-sheetrow"><span>本机键鼠</span>'+btn(linked?'disconnect':'activate',linked?'断开键鼠':'配对并激活','sv-key')+'</div>'+
+   '<div class="sv-sheetrow"><span>当前网络</span><div>'+['Wi-Fi','5G'].map(v=>'<button class="cursor-interaction" data-go="'+v+'" aria-pressed="'+(model.net===v)+'">'+v+'</button>').join('')+'</div></div>'+
+   '<div class="sv-sheetrow"><span>响应速度</span><div>'+['标准','极速'].map((v,i)=>'<button class="cursor-interaction" data-go="speed'+i+'" aria-pressed="'+(model.fast===!!i)+'">'+v+'</button>').join('')+'</div></div>'+
+   '<p class="sv-detail">'+(linked?'键鼠已激活，可使用移动数据。停止语音后键鼠继续待命。断开键鼠会同时结束语音。':'首次激活需使用 Wi-Fi。开启无线调试并完成配对，激活后可切回 5G。')+'</p>'+btn('dismiss','完成','sv-fill')
+ }
+ function sheet(type){
+  clearTimeout(banner);q('.sv-toast')?.remove();
+  hideSheet();menu=type;
+  const headings={settings:'控制设置',link:'本机键鼠',allow:'开启本次屏幕共享？',activate:'激活本机键鼠',disconnect:'断开本机键鼠？'};
+  let content='';
+  const item=(ic,title,sub)=>'<div class="sv-allow">'+icon(ic,22)+'<div><strong>'+title+'</strong><p>'+sub+'</p></div></div>';
+  if(type==='allow')content=item('monitor','屏幕内容','控制期间，当前屏幕将发送到云端。')+item('mic','麦克风',b?'按住时收音，松开后停止收音。':'开启后持续收音，静音时仍共享屏幕。')+btn('grant','模拟授权并开启','sv-fill');
+  else if(type==='activate')content=item('wifi','连接可信 Wi-Fi','在开发者选项里打开无线调试。')+item('keyboard','完成一次配对','激活成功后可关闭 Wi-Fi，使用手机流量。')+btn('paired','模拟配对并激活','sv-fill');
+  else if(type==='disconnect')content='<p>将停止语音和屏幕共享。下次需要临时连接 Wi-Fi 重新激活。</p>'+btn('unpair','断开键鼠','sv-fill sv-stop');
+  else content=pairPage();
+  Array.from(phone.children).forEach(el=>el.inert=true);
+  const layer=document.createElement('div');layer.className='sv-mask';
+  layer.innerHTML='<div class="sv-sheet" role="dialog" aria-modal="true" aria-label="'+headings[type]+'"><div class="sv-sheethead"><h3>'+headings[type]+'</h3>'+btn('dismiss',icon('close',21),'','关闭')+'</div>'+content+'</div>';
+  phone.append(layer);
+  layer.querySelector('button').focus({preventScroll:true})
+ }
+ function end(){
+  clearTimeout(timer);phase='idle';session=false;muted=false;msg='';elapsed=0;open=false;pressed=null;seconds=0;pending='';update()
+ }
+ function playCommand(){
+  if(phase==='run'||muted||!linked||!session)return;
+  clearTimeout(timer);phase='run';update();
+  timer=setTimeout(()=>{
+    phase='done';
+    if(c){playing=!playing;msg=playing?'已继续播放':'视频已暂停'}
+    update();
+    timer=setTimeout(()=>{phase='idle';msg='';if(b)elapsed=0;update()},2600);
+  },model.fast?360:830)
+ }
+ function ask(action){
+  pending=action;sheet(!linked?'activate':'allow')
+ }
+ function act(k){
+  if(k==='dismiss'){hideSheet();pending='';return}
+  if(k==='settings'||k==='link'||k==='disconnect'||k==='activate'){sheet(k);return}
+  if(k==='unpair'){hideSheet();linked=false;end();reply('键鼠已断开');return}
+  if(k==='paired'){linked=true;model.net='Wi-Fi';hideSheet();pending='';update();remember();sheet('link');return}
+  if(k==='Wi-Fi'||k==='5G'||k==='speed0'||k==='speed1'){
+    if(k.startsWith('speed'))model.fast=k==='speed1';else model.net=k;
+    update();sheet(menu);remember();return
+  }
+  if(k==='grant'){
+   hideSheet();session=true;muted=false;stamp=performance.now();seconds=0;msg='';phase='idle';open=c;
+   const next=pending;pending='';update();if(next==='sample')playCommand();return
+  }
+  if(k==='change'){
+   if(pressed||phase==='run')return;
+   clearTimeout(timer);model.example=(model.example+1)%examples.length;phase='idle';elapsed=0;update();remember();return
+  }
+  if(k==='rotate'){
+   wide=!wide;phone.classList.toggle('sv-wide',wide);update();return
+  }
+  if(k==='play'){playing=!playing;msg='';if(clip>=268)clip=0;update();return}
+  if(k==='collapse'){open=false;update();return}
+  if(k==='end'&&session){end();if(!b)reply('已停止共享 · 键鼠仍待命');return}
+  if(!linked||!session){ask(k);return}
+  if(k==='orb'||k==='mute'){clearTimeout(timer);msg='';muted=!muted;phase='idle';update();return}
+  if(k==='float'){open=true;update();return}
+  if(k==='sample')playCommand()
+ }
+ phone.addEventListener('click',e=>{
+  if(e.target.classList.contains('sv-mask')){act('dismiss');return}
+  const key=e.target.closest('[data-go]')?.dataset.go;
+  if(!key)return;
+  if(key==='float'&&dragged&&e.detail!==0){dragged=false;return}
+  if(key==='hold'&&session&&linked){
+   if(e.detail===0&&phase!=='run'&&!pressed)playCommand();
+   return
+  }
+  act(key)
+ });
+ phone.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menu)act('dismiss');else if(c&&open)act('collapse')}});
+ function updateTimer(){
+   const d=Math.floor(Math.min(elapsed,599900)/100);
+   q('.sv-clock').textContent=time(d/10)+'.'+d%10
+ }
+if(b){
+   const key=q('.sv-hold');
+   function press(y,id){
+     if(pressed||!session||!linked||menu||phase==='run')return;
+     clearTimeout(timer);pressed={y,id};startedAt=performance.now();elapsed=0;phase='hold';update()
+   }
+   function finish(cancel){
+     if(!pressed)return;
+     pressed=null;elapsed=performance.now()-startedAt;
+     if(cancel||phase==='cancel'||elapsed<230){
+       reply(elapsed<230&&!cancel?'按住说话，松开执行':'已取消，没有执行');
+       phase='idle';elapsed=0;update()
+     }else playCommand()
+   }
+   key.addEventListener('pointerdown',e=>{
+     if(e.button!==0||!e.isPrimary)return;
+     press(e.clientY,e.pointerId);
+     if(pressed)key.setPointerCapture(e.pointerId)
+   });
+   key.addEventListener('pointermove',e=>{
+     if(pressed?.id!==e.pointerId)return;
+     const next=pressed.y-e.clientY>54?'cancel':'hold';
+     if(phase!==next){phase=next;update()}
+   });
+   key.addEventListener('pointerup',e=>{if(pressed?.id===e.pointerId)finish(false)});
+   key.addEventListener('pointercancel',()=>finish(true));
+   key.addEventListener('lostpointercapture',()=>finish(true));
+   key.addEventListener('contextmenu',e=>e.preventDefault());
+   key.addEventListener('keydown',e=>{
+     if(e.key==='Escape')finish(true);
+     if((e.key===' '||e.key==='Enter')&&session&&linked){e.preventDefault();if(!e.repeat)press(0,-1)}
+   });
+   key.addEventListener('keyup',e=>{
+     if((e.key===' '||e.key==='Enter')&&session&&linked){e.preventDefault();if(pressed?.id===-1)finish(false)}
+   });
+   key.addEventListener('blur',()=>finish(true));
+   window.addEventListener('blur',()=>finish(true))
+ }
+ if(c){
+   const float=q('.sv-float');
+   float.addEventListener('pointerdown',e=>{
+     if(e.button!==0||!e.isPrimary)return;
+     dragged=false;drag={x:e.clientX,y:e.clientY,rect:float.getBoundingClientRect(),id:e.pointerId};
+     float.setPointerCapture(e.pointerId)
+   });
+   float.addEventListener('pointermove',e=>{
+     if(!drag||e.pointerId!==drag.id)return;
+     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+     if(Math.hypot(dx,dy)<6&&!dragged)return;
+     dragged=true;const r=phone.getBoundingClientRect(),y=Math.min(r.height-(wide?144:173),Math.max(wide?65:93,drag.rect.top-r.top+dy));
+     float.style.left=Math.max(10,Math.min(r.width-float.offsetWidth-20,drag.rect.left-r.left+dx))+'px';
+     float.style.right='auto';float.style.top=y+'px'
+   });
+   function drop(){
+    if(!drag)return;
+    if(dragged){
+     model.side=float.offsetLeft+float.offsetWidth/2<phone.clientWidth/2?'left':'right';
+     model.y=float.offsetTop/phone.clientHeight;
+     positionFloat();remember()
+    }
+    drag=null
+   }
+   float.addEventListener('pointerup',drop);
+   float.addEventListener('pointercancel',drop);
+   float.addEventListener('lostpointercapture',drop);
+   float.addEventListener('contextmenu',e=>e.preventDefault());
+   float.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+      e.preventDefault();
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight')model.side=e.key==='ArrowLeft'?'left':'right';
+      else model.y=Math.max(.18,Math.min(wide?.47:.73,model.y+(e.key==='ArrowUp'?-.075:.075)));
+      positionFloat();remember()
+   })
+ }
+ function paint(){
+   const motion=design.motion&&!reduced;
+   if(a)orb(frameCanvas,motion?frame:1,session&&!muted,muted,design.accent);
+   if(b)tape(frameCanvas,motion?frame:1,!!pressed,design.accent);
+   if(c)landscape(motion?clip:1)
+ }
+ function tick(now){
+    const dt=Math.min(.085,(now-last)/1000);
+    if(!phone.getClientRects().length||document.hidden){last=now;return}
+    if(dt<.041)return;
+    last=now;
+    if(a){frame+=dt*(session&&!muted?1.55:.45);if(design.motion&&!reduced)paint()}
+    if(b&&pressed){frame+=dt;elapsed=performance.now()-startedAt;updateTimer();paint()}
+    if(c&&playing&&!menu){
+      clip+=dt;if(clip>=268){clip=268;playing=false;update()}
+      if(design.motion&&!reduced)paint();updatePlayer()
+    }
+    if(session&&!b){
+      seconds=Math.floor((now-stamp)/1000);
+      const counter=q('.sv-time');if(counter&&counter.textContent!==time(seconds))counter.textContent=time(seconds)
+    }
+ }
+ function style(){
+    phone.style.setProperty('--sv-accent',design.accent);
+    phone.style.setProperty('--sv-scale',design.scale/100);
+    if(a)q('.sv-sphere').style.scale=design.scale/100;
+    if(b)q('.sv-hold').style.minHeight=Math.round(62*design.scale/100)+'px';
+    if(c)q('.sv-float').style.height=Math.round(52*design.scale/100)+'px';
+    paint()
+ }
+ phone.querySelectorAll('button').forEach(el=>el.classList.add('cursor-interaction'));
+ update();style();
+ if(globalThis.Tweak){
+  const tweak=new Tweak({container:phone,onChange:style});
+  tweak.addColorPicker(design,'accent',{label:'强调色',reference:'--sv-accent'});
+  tweak.addSlider(design,'scale',{label:a?'声球大小':b?'按键高度':'悬浮条高度',min:90,max:a?105:115,step:5,unit:'%'});
+  tweak.addToggle(design,'motion',{label:'动态效果'})
+ }
+ models[index].tick=tick;
+ models[index].sync=update;
+});
+function animate(now){if(!root.isConnected)return;for(const m of models)m.tick(now);requestAnimationFrame(animate)}
+requestAnimationFrame(animate);
+window.addEventListener('openai:set_globals',e=>{
+ const screens=e.detail?.globals?.widgetState?.privateContent?.screens;
+ if(!Array.isArray(screens))return;
+ models.forEach((m,i)=>{
+  const s=screens[i];if(!s)return;
+  if(s.net==='Wi-Fi'||s.net==='5G')m.net=s.net;
+  if(typeof s.fast==='boolean')m.fast=s.fast;
+  if(Number.isInteger(s.example)&&examples[s.example])m.example=s.example;
+  if(s.side==='left'||s.side==='right')m.side=s.side;
+  if(Number.isFinite(s.y))m.y=Math.max(.18,Math.min(.73,s.y));
+  m.sync()
+ })
+})
+})();
+</script>
